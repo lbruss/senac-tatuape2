@@ -1,246 +1,200 @@
-# Projeto BL-PDV: Botões Limpar e Gerar Relatório de Produtos
+# BL-PDV — Dashboard, Indicadores de Estoque e Botão Sair
 
-Nesta aula, adicionamos duas funcionalidades à tela `frmProduto`:
+## 1. Criação do Dashboard na tela principal
 
-1. **Limpar campos:** permite apagar os dados preenchidos no formulário e retornar ao estado inicial.
-2. **Gerar relatório:** consulta os produtos cadastrados no banco de dados e cria um arquivo PDF com as informações.
+Nesta etapa do projeto BL-PDV, vamos adicionar um **Dashboard** à tela principal (`Main.java`). Ele exibirá indicadores importantes sobre os produtos cadastrados no banco de dados.
 
-Essas funcionalidades complementam o CRUD do módulo de produtos.
+O Dashboard terá três cards:
+
+1. **Produtos:** quantidade total de produtos cadastrados.
+2. **Estoque baixo:** quantidade de produtos cuja quantidade está abaixo ou igual ao estoque mínimo, desde que ainda exista alguma unidade.
+3. **Sem estoque:** quantidade de produtos cuja quantidade é igual a zero.
+
+Esses indicadores serão consultados diretamente no MySQL e apresentados na interface usando componentes Swing.
+
+### 1.1. Criando o primeiro card — Produtos
+
+No Eclipse, abra `Main.java` e acesse a aba **Design**.
+
+1. Arraste um `JPanel` para a área branca da janela.
+2. Desenhe um painel retangular para representar o card.
+3. Na propriedade `variable`, coloque `panelCard1`.
+4. Na propriedade `layout`, selecione `absolute`.
+5. Dentro do painel, adicione os seguintes componentes:
+
+| Componente | Configuração |
+|---|---|
+| `JLabel` | Ícone de produto, tamanho 32 × 32 e texto vazio |
+| `JLabel` | Texto `Produtos`, com fonte Arial e tamanho adequado |
+| `JLabel` | Texto inicial `0`, fonte Arial tamanho 24 e variável `lblDashQuantidade` |
+| `JLabel` | Texto `Total de produtos cadastrados` |
+
+No campo que exibirá o número, clique em **Convert field to local** para transformá-lo em um atributo da classe. Assim, será possível alterar seu texto pelo código Java.
+
+**Por que usar uma variável no JLabel?**
+
+Porque o número exibido não será fixo. Ele será atualizado conforme a quantidade de produtos existente no banco de dados.
+
+### 1.2. Criando o segundo card — Estoque baixo
+
+Copie o primeiro `JPanel` e cole uma segunda versão ao lado dele.
+
+Altere os elementos para representar os produtos que precisam de reposição:
+
+- Título: `Estoque baixo`.
+- Ícone: alerta.
+- Cor dos textos: amarelo ou outra cor de destaque.
+- Número inicial: `0`.
+- Descrição: `Produtos com estoque abaixo do mínimo`.
+
+No JLabel que apresenta o número:
+
+1. Clique em **Convert field to local**.
+2. Defina a variável como `lblDashRepor`.
+
+### 1.3. Criando o terceiro card — Sem estoque
+
+Copie novamente o painel e coloque-o ao lado do segundo.
+
+Configure os componentes:
+
+- Título: `Sem Estoque`.
+- Ícone: estoque zerado.
+- Cor dos textos: vermelho.
+- Número inicial: `0`.
+- Descrição: `Produtos sem estoque`.
+
+No JLabel que apresenta o número:
+
+1. Clique em **Convert field to local**.
+2. Defina a variável como `lblDashZerado`.
+
+### Resultado esperado
+
+A tela principal terá três indicadores visuais, cada um apresentando uma informação diferente sobre o estoque.
 
 ---
 
-# Botão Limpar Campos
+## 2. Criando o objeto ProdutoController na classe Main
 
-O primeiro botão será responsável por limpar todos os campos da tela de produtos.
+Para consultar os dados do banco de dados, a classe `Main` precisa utilizar os métodos da classe `ProdutoController`.
 
-**Criando o botão no WindowBuilder**
-
-No Eclipse, abra `frmProduto.java` e acesse a aba **Design**.
-
-Adicione um componente `JButton` e configure:
-
-| Propriedade | Valor |
-|---|---|
-| Variable | `btnLimpar` |
-| ToolTipText | `Limpar` |
-| Text | Vazio |
-| Icon | `/img/limpar.jpg` |
-
-O `ToolTipText` é o texto exibido quando posicionamos o cursor do mouse sobre o botão.
-
-O ícone representa visualmente a função de limpeza.
-
-## Adicionando o evento
-
-Clique duas vezes no botão para criar seu evento `ActionListener` e adicione:
+No início da classe `Main`, junto aos atributos, declare:
 
 ```java
-limparCampos();
+ProdutoController controllerProduto = new ProdutoController();
 ```
 
-O método `limparCampos()` já existe na classe `frmProduto`. Portanto, não precisamos criar outro método.
+**Entendendo o código:**
 
-Ele executa as seguintes operações:
+- `ProdutoController`: tipo da variável, correspondente à classe responsável pelas operações relacionadas aos produtos.
+- `controllerProduto`: nome do objeto que será utilizado para acessar os métodos da classe.
+- `new ProdutoController()`: cria uma nova instância da classe.
 
-- Apaga o ID do produto.
-- Limpa o código de barras.
-- Limpa a descrição e a categoria.
-- Apaga os preços de custo e venda.
-- Limpa a quantidade e o estoque mínimo.
-- Limpa o ID do fornecedor.
-- Retorna o `JComboBox` para a opção `"Selecione"`.
-- Coloca o foco no campo de código de barras.
-- Habilita o botão Adicionar.
-- Desabilita os botões Editar e Deletar.
-
-**Importante:** o método também redefine o estado dos botões. Isso evita que o usuário tente editar ou excluir um produto depois de limpar os dados.
-
-### Código do botão
+Com esse objeto, a tela principal poderá chamar métodos como:
 
 ```java
-// BOTÃO LIMPAR CAMPOS
-btnLimpar = new JButton("");
-
-btnLimpar.addActionListener(new ActionListener() {
-    public void actionPerformed(ActionEvent e) {
-        limparCampos();
-    }
-});
-
-btnLimpar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-btnLimpar.setToolTipText("Limpar campos");
-btnLimpar.setIcon(new ImageIcon(frmProduto.class.getResource("/img/limpar.jpg")));
-btnLimpar.setBounds(292, 338, 75, 73);
-getContentPane().add(btnLimpar);
+controllerProduto.contarProdutos();
+controllerProduto.contarEstoqueBaixo();
+controllerProduto.contarEstoqueZerado();
 ```
+
+**Importante:** o nome correto da palavra-chave Java é `new`, sempre em letras minúsculas. Java diferencia letras maiúsculas de minúsculas (*case-sensitive*).
 
 ---
 
-# Botão Gerar Relatório
+## 3. Criando o método atualizarDashboard()
 
-O segundo botão será responsável por gerar um relatório dos produtos cadastrados no banco de dados.
+Ainda na classe `Main.java`, localize o construtor `Main()`.
 
-O relatório será criado em formato PDF, contendo:
-
-- Título centralizado e em negrito.
-- Data e horário de emissão.
-- Tabela com os produtos cadastrados.
-- Categoria de cada produto.
-- Preço de venda.
-- Quantidade em estoque.
-- Total de produtos listados.
-
-Para gerar o PDF, utilizaremos a biblioteca **OpenPDF**, que já foi utilizada anteriormente no projeto.
-
-**Criando o botão no WindowBuilder**
-
-Na aba **Design** de `frmProduto.java`, adicione outro `JButton`.
-
-Configure as propriedades:
-
-| Propriedade | Valor |
-|---|---|
-| Variable | `btnRelatorio` |
-| ToolTipText | `Gerar Relatório` |
-| Text | Vazio |
-| Icon | `/img/pdf.jpg` |
-
-## Adicionando o evento
-
-Clique duas vezes no botão e adicione:
+Depois da chamada ao método `atualizarData();`, adicione:
 
 ```java
-controllerProduto.gerarRelatorioProdutos();
+atualizarDashboard();
 ```
 
-Esse comando chama o método `gerarRelatorioProdutos()` da classe `ProdutoController`.
+Essa chamada executará o método responsável por atualizar os números dos três cards.
 
-A partir daí, o controller será responsável por consultar o banco de dados, montar o documento PDF e abrir o arquivo gerado.
-
-### Código do botão
+Agora, antes da última chave `}` da classe `Main`, crie o método:
 
 ```java
-// BOTÃO RELATÓRIO DE PRODUTOS
-btnRelatorio = new JButton("");
+// MÉTODO PARA ATUALIZAR O DASHBOARD
+private void atualizarDashboard() {
 
-btnRelatorio.addActionListener(new ActionListener() {
-    public void actionPerformed(ActionEvent e) {
-        controllerProduto.gerarRelatorioProdutos();
-    }
-});
+    // CARD QUANTIDADE DE PRODUTOS
+    int totalProdutos = controllerProduto.contarProdutos();
+    lblDashQuantidade.setText(String.valueOf(totalProdutos));
 
-btnRelatorio.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-btnRelatorio.setToolTipText("Relatório de Produtos");
-btnRelatorio.setIcon(new ImageIcon(frmProduto.class.getResource("/img/pdf.jpg")));
-btnRelatorio.setBounds(377, 338, 75, 73);
-getContentPane().add(btnRelatorio);
+    // CARD QUANTIDADE DE PRODUTOS - ESTOQUE BAIXO
+    int estoqueBaixo = controllerProduto.contarEstoqueBaixo();
+    lblDashRepor.setText(String.valueOf(estoqueBaixo));
+
+    // CARD QUANTIDADE DE PRODUTOS - ESTOQUE ZERADO
+    int estoqueZerado = controllerProduto.contarEstoqueZerado();
+    lblDashZerado.setText(String.valueOf(estoqueZerado));
+}
 ```
+
+### 3.1. Entendendo o método
+
+**Primeiro indicador:**
+
+```java
+int totalProdutos = controllerProduto.contarProdutos();
+lblDashQuantidade.setText(String.valueOf(totalProdutos));
+```
+
+1. `int totalProdutos`: cria uma variável inteira para armazenar a quantidade total de produtos.
+2. `controllerProduto.contarProdutos()`: chama o método do controller que consulta o banco de dados.
+3. `lblDashQuantidade.setText(...)`: altera o texto do JLabel.
+4. `String.valueOf(totalProdutos)`: converte o número inteiro em uma String, pois o método `setText()` recebe texto.
+
+**Segundo indicador:**
+
+```java
+int estoqueBaixo = controllerProduto.contarEstoqueBaixo();
+lblDashRepor.setText(String.valueOf(estoqueBaixo));
+```
+
+Consulta quantos produtos estão com estoque baixo e apresenta o resultado no card correspondente.
+
+**Terceiro indicador:**
+
+```java
+int estoqueZerado = controllerProduto.contarEstoqueZerado();
+lblDashZerado.setText(String.valueOf(estoqueZerado));
+```
+
+Consulta quantos produtos estão sem nenhuma unidade disponível e apresenta o resultado no terceiro card.
+
+### 3.2. O que significa private?
+
+A palavra-chave `private` determina que o método só pode ser acessado diretamente de dentro da própria classe.
+
+Nesse caso, `atualizarDashboard()` é um método interno da classe `Main`, utilizado para atualizar os componentes da interface.
 
 ---
 
-## Método gerarRelatorioProdutos() — ProdutoController
+## 4. Criando os métodos de consulta na ProdutoController
 
-Agora vamos implementar a geração do relatório na classe `ProdutoController`.
+Agora vamos acessar `ProdutoController.java`.
 
-O método utiliza a biblioteca OpenPDF para criar o documento e o JDBC para buscar as informações no MySQL.
+No final da classe, antes da última chave `}`, serão adicionados três métodos responsáveis por consultar as quantidades no banco de dados.
 
-**Imports necessários**
+Esses métodos utilizam SQL e JDBC para executar as consultas.
 
-No início de `ProdutoController.java`, precisamos das seguintes importações:
+### 4.1. Primeiro método — Contar todos os produtos
 
-```java
-import java.awt.Desktop;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-
-import com.lowagie.text.Document;
-import com.lowagie.text.Element;
-import com.lowagie.text.Font;
-import com.lowagie.text.Paragraph;
-import com.lowagie.text.pdf.PdfPCell;
-import com.lowagie.text.pdf.PdfPTable;
-import com.lowagie.text.pdf.PdfWriter;
-```
-
-Cada classe possui uma responsabilidade:
-
-| Classe | Finalidade |
-|---|---|
-| `Desktop` | Permite abrir arquivos utilizando os programas padrão do sistema. |
-| `File` | Representa um arquivo no computador. |
-| `FileOutputStream` | Permite gravar dados em um arquivo. |
-| `Connection` | Representa a conexão com o banco de dados. |
-| `PreparedStatement` | Executa comandos SQL preparados. |
-| `ResultSet` | Armazena os resultados de uma consulta SQL. |
-| `SimpleDateFormat` | Formata datas e horários. |
-| `Date` | Representa uma data e horário. |
-| `Document` | Representa o documento PDF. |
-| `Element` | Fornece constantes de alinhamento e outras propriedades. |
-| `Font` | Define a fonte, o tamanho e o estilo do texto. |
-| `Paragraph` | Representa um parágrafo no PDF. |
-| `PdfPCell` | Representa uma célula da tabela PDF. |
-| `PdfPTable` | Cria uma tabela dentro do PDF. |
-| `PdfWriter` | Escreve o documento no arquivo PDF. |
-
-### Código completo do método
-
-Adicione o método dentro da classe `ProdutoController`:
+Adicione:
 
 ```java
-//====================================
-// GERAR RELATÓRIO DE PRODUTOS - PDF
-//====================================
-public void gerarRelatorioProdutos() {
-    Document document = new Document();
-
+// CARD QUANTIDADE TOTAL DE PRODUTOS
+public int contarProdutos() {
     try {
-        // CRIAR O ARQUIVO PDF
-        PdfWriter.getInstance(document, new FileOutputStream("produtos.pdf"));
-        document.open();
-
-        // TÍTULO CENTRALIZADO E EM NEGRITO
-        Font fonteTitulo = new Font(Font.HELVETICA, 16, Font.BOLD);
-        Paragraph titulo = new Paragraph("RELATÓRIO DE PRODUTOS", fonteTitulo);
-        titulo.setAlignment(Element.ALIGN_CENTER);
-        document.add(titulo);
-
-        // DATA E HORA DE EMISSÃO CENTRALIZADA
-        SimpleDateFormat formatador = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-        Paragraph dataEmissao = new Paragraph(
-            "Data de emissão: " + formatador.format(new Date())
-        );
-        dataEmissao.setAlignment(Element.ALIGN_CENTER);
-        document.add(dataEmissao);
-
-        // ESPAÇO ANTES DA TABELA
-        document.add(new Paragraph(" "));
-
-        // CRIAR TABELA (4 COLUNAS)
-        PdfPTable tabela = new PdfPTable(4);
-        tabela.setWidthPercentage(100);
-
-        // CABEÇALHO DA TABELA
-        PdfPCell col1 = new PdfPCell(new Paragraph("Produto"));
-        PdfPCell col2 = new PdfPCell(new Paragraph("Categoria"));
-        PdfPCell col3 = new PdfPCell(new Paragraph("Preço Venda"));
-        PdfPCell col4 = new PdfPCell(new Paragraph("Quantidade"));
-
-        tabela.addCell(col1);
-        tabela.addCell(col2);
-        tabela.addCell(col3);
-        tabela.addCell(col4);
-
-        // CONSULTA AO BANCO DE DADOS
         String sql = """
-            select descricao, categoria, precoVenda, quantidade
-            from produtos
-            order by descricao
-            """;
+            SELECT COUNT(*) AS total
+            FROM produtos
+        """;
 
         Connection con = database.conectar();
         PreparedStatement stmt = con.prepareStatement(sql);
@@ -248,255 +202,452 @@ public void gerarRelatorioProdutos() {
 
         int total = 0;
 
-        while (rs.next()) {
-            tabela.addCell(rs.getString("descricao"));
-            tabela.addCell(rs.getString("categoria"));
-            tabela.addCell(rs.getString("precoVenda"));
-            tabela.addCell(rs.getString("quantidade"));
-            total++;
+        if (rs.next()) {
+            total = rs.getInt("total");
         }
-
-        document.add(tabela);
-
-        // ESPAÇO APÓS A TABELA
-        document.add(new Paragraph(" "));
-
-        // TOTAL DE PRODUTOS ALINHADO À DIREITA
-        Font fonteTotal = new Font(Font.HELVETICA, 12, Font.BOLD);
-        Paragraph rodape = new Paragraph("Total de produtos: " + total, fonteTotal);
-        rodape.setAlignment(Element.ALIGN_RIGHT);
-        document.add(rodape);
 
         rs.close();
         stmt.close();
         con.close();
 
-    } catch (Exception e) {
-        System.out.println("Erro ao gerar relatório: " + e);
-    } finally {
-        document.close();
-    }
+        return total;
 
-    // ABRIR O PDF NO LEITOR PADRÃO DO SISTEMA
-    try {
-        Desktop.getDesktop().open(new File("produtos.pdf"));
     } catch (Exception e) {
-        System.out.println("Erro ao abrir o relatório: " + e);
+        System.out.println("Erro ao contar produtos: " + e);
+        return 0;
     }
 }
 ```
 
----
-
-**Entendendo o funcionamento do relatório**
-
-Vamos separar o método em etapas para entender como o PDF é construído.
-
-## Criando o documento PDF
-
-```java
-Document document = new Document();
-```
-
-Cria um objeto `Document`, que representa o documento PDF que será montado.
-
-```java
-PdfWriter.getInstance(document, new FileOutputStream("produtos.pdf"));
-document.open();
-```
-
-- `FileOutputStream("produtos.pdf")`: cria ou abre o arquivo para gravação.
-- `PdfWriter.getInstance()`: associa o documento ao arquivo de saída.
-- `document.open()`: abre o documento para receber conteúdo.
-
-O arquivo será chamado `produtos.pdf`.
-
-**Observação importante:** como o caminho não foi especificado, o arquivo será criado no diretório de trabalho atual da aplicação, que normalmente é a pasta do projeto quando executado pelo Eclipse.
-
-**Criando o título**
-
-```java
-Font fonteTitulo = new Font(Font.HELVETICA, 16, Font.BOLD);
-```
-
-Define a formatação do título:
-
-- `Font.HELVETICA`: tipo de fonte.
-- `16`: tamanho da fonte.
-- `Font.BOLD`: texto em negrito.
-
-```java
-Paragraph titulo = new Paragraph("RELATÓRIO DE PRODUTOS", fonteTitulo);
-titulo.setAlignment(Element.ALIGN_CENTER);
-document.add(titulo);
-```
-
-Cria um parágrafo com o título, centraliza e adiciona ao documento.
-
-**Inserindo a data e o horário**
-
-```java
-SimpleDateFormat formatador = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-```
-
-Define como a data e o horário serão apresentados.
-
-| Símbolo | Significado |
-|---|---|
-| `dd` | Dia |
-| `MM` | Mês |
-| `yyyy` | Ano com quatro dígitos |
-| `HH` | Hora no formato de 24 horas |
-| `mm` | Minutos |
-
-```java
-formatador.format(new Date())
-```
-
-Obtém a data e o horário atuais e aplica a formatação definida.
-
-Exemplo:
-
-`25/11/2026 16:23`
-
-A data e o horário são inseridos em um parágrafo centralizado.
-
-**Criando a tabela**
-
-```java
-PdfPTable tabela = new PdfPTable(4);
-tabela.setWidthPercentage(100);
-```
-
-- `PdfPTable(4)`: cria uma tabela com quatro colunas.
-- `setWidthPercentage(100)`: faz a tabela ocupar 100% da largura disponível da página.
-
-As quatro colunas serão:
-
-1. Produto.
-2. Categoria.
-3. Preço Venda.
-4. Quantidade.
-
-Cada coluna é criada com `PdfPCell`, que representa uma célula da tabela.
-
-```java
-PdfPCell col1 = new PdfPCell(new Paragraph("Produto"));
-```
-
-Nesse exemplo, criamos uma célula contendo o texto `"Produto"`.
-
-Depois, usamos:
-
-```java
-tabela.addCell(col1);
-```
-
-Para adicionar essa célula à tabela.
-
-O mesmo procedimento é repetido para as outras três colunas.
-
-**Consultando os produtos no banco de dados**
-
-```java
-String sql = """
-    select descricao, categoria, precoVenda, quantidade
-    from produtos
-    order by descricao
-    """;
-```
-
-Essa consulta SQL seleciona quatro informações da tabela `produtos`:
-
-| Campo | Informação |
-|---|---|
-| `descricao` | Nome ou descrição do produto. |
-| `categoria` | Categoria do produto. |
-| `precoVenda` | Preço de venda. |
-| `quantidade` | Quantidade disponível. |
-
-O comando:
+**Entendendo a consulta SQL:**
 
 ```sql
-order by descricao
+SELECT COUNT(*) AS total
+FROM produtos;
 ```
 
-Organiza os produtos em ordem alfabética crescente pela descrição.
+- `SELECT`: indica que será realizada uma consulta.
+- `COUNT(*)`: conta quantas linhas existem no resultado.
+- `AS total`: define o nome `total` para a coluna retornada.
+- `FROM produtos`: informa que a consulta será realizada na tabela `produtos`.
 
-Em seguida:
+O resultado será a quantidade total de registros da tabela.
+
+**Entendendo o Java:**
 
 ```java
 Connection con = database.conectar();
+```
+
+Cria uma conexão com o banco de dados utilizando a classe `Database`.
+
+```java
 PreparedStatement stmt = con.prepareStatement(sql);
+```
+
+Prepara a instrução SQL para execução.
+
+```java
 ResultSet rs = stmt.executeQuery();
 ```
 
-Estabelece a conexão, prepara a consulta e executa o SELECT.
-
-O resultado fica armazenado no objeto `ResultSet`.
-
-**Percorrendo os resultados**
+Executa a consulta e armazena o resultado em um objeto `ResultSet`.
 
 ```java
 int total = 0;
+```
 
-while (rs.next()) {
-    tabela.addCell(rs.getString("descricao"));
-    tabela.addCell(rs.getString("categoria"));
-    tabela.addCell(rs.getString("precoVenda"));
-    tabela.addCell(rs.getString("quantidade"));
-    total++;
+Cria uma variável inteira que começa com o valor zero.
+
+```java
+if (rs.next()) {
+    total = rs.getInt("total");
 }
 ```
 
-O `while` percorre os registros retornados pelo banco de dados.
-
-O método `rs.next()` avança para o próximo registro. Enquanto houver registros, o bloco será executado.
-
-Em cada repetição:
-
-- `rs.getString("descricao")`: obtém a descrição do produto.
-- `rs.getString("categoria")`: obtém a categoria.
-- `rs.getString("precoVenda")`: obtém o preço de venda.
-- `rs.getString("quantidade")`: obtém a quantidade.
-
-Cada informação é adicionada à tabela PDF.
-
-A variável `total` começa em zero e é incrementada em uma unidade para cada produto encontrado.
-
-**Atenção:** o total representa a quantidade de registros de produtos cadastrados, e não a soma das unidades existentes no estoque.
-
-**Inserindo a tabela no documento**
+- `rs.next()`: posiciona o cursor no primeiro resultado disponível.
+- `rs.getInt("total")`: recupera o valor inteiro da coluna chamada `total`.
 
 ```java
-document.add(tabela);
+return total;
 ```
 
-Adiciona a tabela preenchida ao documento PDF.
+Retorna a quantidade encontrada para quem chamou o método.
 
-Até esse momento, o documento já contém o título, a data de emissão e a tabela de produtos.
+Se ocorrer algum erro, o `catch` apresenta a mensagem no console e retorna `0`.
 
-**Criando o rodapé**
+**Observação importante:** como `COUNT(*)` retorna uma linha mesmo quando não existem produtos, o resultado será zero quando a tabela estiver vazia.
+
+### 4.2. Segundo método — Contar produtos com estoque baixo
+
+Adicione:
 
 ```java
-Font fonteTotal = new Font(Font.HELVETICA, 12, Font.BOLD);
+// CARD QUANTIDADE DE PRODUTOS - ESTOQUE BAIXO
+public int contarEstoqueBaixo() {
+    try {
+        String sql = """
+            SELECT COUNT(*) AS total
+            FROM produtos
+            WHERE quantidade <= estoqueMinimo
+            AND quantidade != 0
+        """;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+        ResultSet rs = stmt.executeQuery();
+
+        int total = 0;
+
+        if (rs.next()) {
+            total = rs.getInt("total");
+        }
+
+        rs.close();
+        stmt.close();
+        con.close();
+
+        return total;
+
+    } catch (Exception e) {
+        System.out.println("Erro ao contar produtos: " + e);
+        return 0;
+    }
+}
 ```
 
-Define uma fonte tamanho 12 e em negrito.
+**Entendendo a consulta SQL:**
+
+```sql
+SELECT COUNT(*) AS total
+FROM produtos
+WHERE quantidade <= estoqueMinimo
+AND quantidade != 0;
+```
+
+Essa consulta conta os produtos que precisam de reposição.
+
+- `WHERE`: estabelece uma condição para selecionar os registros.
+- `quantidade <= estoqueMinimo`: seleciona produtos cuja quantidade atual é menor ou igual ao estoque mínimo.
+- `AND`: exige que outra condição também seja verdadeira.
+- `quantidade != 0`: exclui os produtos que estão completamente sem estoque.
+
+**Exemplo prático:**
+
+| Produto | Quantidade | Estoque mínimo | Resultado |
+|---|---:|---:|---|
+| Teclado | 3 | 5 | Estoque baixo |
+| Mouse | 10 | 5 | Estoque normal |
+| Monitor | 5 | 5 | Estoque baixo |
+| Headset | 0 | 5 | Sem estoque |
+
+Nesse exemplo, o método retornaria `2`, pois dois produtos possuem estoque maior que zero e quantidade menor ou igual ao mínimo.
+
+**Por que utilizar `AND quantidade != 0`?**
+
+Porque os produtos com quantidade zero devem aparecer somente no indicador de estoque zerado, evitando que sejam contabilizados também no card de estoque baixo.
+
+### 4.3. Terceiro método — Contar produtos sem estoque
+
+Adicione:
 
 ```java
-Paragraph rodape = new Paragraph("Total de produtos: " + total, fonteTotal);
-rodape.setAlignment(Element.ALIGN_RIGHT);
-document.add(rodape);
+// CARD QUANTIDADE DE PRODUTOS - ESTOQUE ZERADO
+public int contarEstoqueZerado() {
+    try {
+        String sql = """
+            SELECT COUNT(*) AS total
+            FROM produtos
+            WHERE quantidade = 0
+        """;
+
+        Connection con = database.conectar();
+        PreparedStatement stmt = con.prepareStatement(sql);
+        ResultSet rs = stmt.executeQuery();
+
+        int total = 0;
+
+        if (rs.next()) {
+            total = rs.getInt("total");
+        }
+
+        rs.close();
+        stmt.close();
+        con.close();
+
+        return total;
+
+    } catch (Exception e) {
+        System.out.println("Erro ao contar produtos: " + e);
+        return 0;
+    }
+}
 ```
 
-Cria um parágrafo informando a quantidade de produtos encontrados e alinha o texto à direita.
+**Entendendo a consulta SQL:**
+
+```sql
+SELECT COUNT(*) AS total
+FROM produtos
+WHERE quantidade = 0;
+```
+
+A consulta conta todos os registros da tabela `produtos` cuja coluna `quantidade` possui exatamente o valor `0`.
+
+O resultado será utilizado no card `Sem Estoque`.
+
+### 4.4. Diferença entre os três métodos
+
+| Método | O que conta |
+|---|---|
+| `contarProdutos()` | Todos os produtos cadastrados |
+| `contarEstoqueBaixo()` | Produtos com quantidade menor ou igual ao mínimo, mas diferente de zero |
+| `contarEstoqueZerado()` | Produtos cuja quantidade é igual a zero |
+
+Os três métodos retornam um valor do tipo `int`, que será apresentado nos respectivos JLabels.
+
+---
+
+## 5. Criando o botão Sair
+
+Agora vamos adicionar à interface um botão para encerrar o sistema.
+
+No Eclipse, abra `Main.java` e acesse a aba **Design**.
+
+### 5.1. Configurando o botão
+
+1. Copie o botão `Produtos` e cole uma nova versão na área desejada do painel lateral.
+2. Altere o texto para `Sair`.
+3. Na propriedade `toolTipText`, escreva `Sair`.
+4. Coloque um ícone de saída.
+5. Na propriedade `variable`, defina `btnSair`.
+6. Clique em **Convert field to local** para disponibilizar o componente como variável local, conforme a configuração utilizada na aula.
+
+### 5.2. Programando o evento do botão
+
+Dê dois cliques no botão `Sair` para abrir o evento `actionPerformed`.
+
+Adicione:
+
+```java
+int resposta = JOptionPane.showConfirmDialog(
+    null,
+    "Deseja realmente sair do sistema?",
+    "Confirmar saída",
+    JOptionPane.YES_NO_OPTION
+);
+
+System.out.println(resposta);
+
+if (resposta == JOptionPane.YES_OPTION) {
+    System.exit(0);
+}
+```
+
+Também será necessário importar a classe `JOptionPane` no início do arquivo:
+
+```java
+import javax.swing.JOptionPane;
+```
+
+### 5.3. Entendendo o código
+
+**Exibindo a confirmação:**
+
+```java
+int resposta = JOptionPane.showConfirmDialog(
+    null,
+    "Deseja realmente sair do sistema?",
+    "Confirmar saída",
+    JOptionPane.YES_NO_OPTION
+);
+```
+
+O método `showConfirmDialog()` apresenta uma janela de confirmação ao usuário.
+
+Seus parâmetros são:
+
+| Parâmetro | Função |
+|---|---|
+| `null` | Não define uma janela específica como referência para posicionamento |
+| `"Deseja realmente sair do sistema?"` | Mensagem apresentada |
+| `"Confirmar saída"` | Título da janela |
+| `JOptionPane.YES_NO_OPTION` | Exibe as opções Sim e Não |
+
+O resultado da escolha é armazenado na variável `resposta`.
+
+**Verificando a escolha:**
+
+```java
+if (resposta == JOptionPane.YES_OPTION) {
+    System.exit(0);
+}
+```
+
+- `if`: verifica se uma condição é verdadeira.
+- `JOptionPane.YES_OPTION`: representa a opção Sim.
+- `System.exit(0)`: encerra a execução da aplicação.
+
+Se o usuário selecionar **Sim**, o programa será encerrado.
+
+Se selecionar **Não**, a condição será falsa e a aplicação continuará aberta.
+
+**Observação:** o valor `0` também representa a opção Sim nesse diálogo, mas utilizar `JOptionPane.YES_OPTION` deixa o código mais claro e evita depender de um número fixo.
+
+---
+
+## 6. Conceitos importantes desta aula
+
+### 6.1. Dashboard
+
+Um Dashboard é uma área visual que apresenta informações importantes de um sistema por meio de indicadores, gráficos, tabelas ou cards.
+
+No BL-PDV, ele permite visualizar rapidamente a situação do estoque sem precisar abrir a tela de produtos.
+
+### 6.2. JLabel e setText()
+
+O `JLabel` é um componente Swing utilizado para apresentar textos ou imagens na interface.
+
+O método:
+
+```java
+lblDashQuantidade.setText("10");
+```
+
+Altera o texto exibido pelo componente.
+
+Como os valores retornados pelo controller são inteiros, utilizamos:
+
+```java
+String.valueOf(totalProdutos);
+```
+
+para convertê-los em texto.
+
+### 6.3. COUNT(*) no SQL
+
+A função `COUNT(*)` retorna a quantidade de registros encontrados em uma consulta.
 
 Exemplo:
 
-`Total de produtos: 15`
+```sql
+SELECT COUNT(*)
+FROM produtos;
+```
 
-**Fechando os recursos**
+Se a tabela possuir 15 registros, o resultado será `15`.
+
+Quando combinada com `WHERE`, a função conta somente os registros que atendem à condição.
+
+### 6.4. ResultSet
+
+O `ResultSet` representa os dados retornados por uma consulta SQL executada pelo JDBC.
+
+Exemplo:
+
+```java
+ResultSet rs = stmt.executeQuery();
+```
+
+Para acessar os registros, utilizamos:
+
+```java
+rs.next();
+```
+
+E para recuperar os valores:
+
+```java
+rs.getInt("total");
+rs.getString("descricao");
+rs.getDouble("precoVenda");
+```
+
+Cada método recupera o conteúdo da coluna indicada, convertendo-o para o tipo correspondente.
+
+### 6.5. JOptionPane
+
+`JOptionPane` é uma classe do Swing que permite apresentar janelas de diálogo, como mensagens informativas, alertas, erros e confirmações.
+
+Neste projeto, foi utilizado `showConfirmDialog()` para confirmar a saída do sistema.
+
+### 6.6. System.exit()
+
+O comando:
+
+```java
+System.exit(0);
+```
+
+encerra a aplicação Java.
+
+O número `0` indica encerramento normal. Outros valores podem ser utilizados para indicar situações de encerramento diferentes.
+
+---
+
+## 7. Observações importantes e correções no código
+
+Durante a montagem dos métodos do Dashboard, alguns nomes e comandos precisam estar corretos para que as consultas funcionem.
+
+**1. Nome da coluna de estoque mínimo**
+
+O nome correto utilizado no projeto é:
+
+```sql
+estoqueMinimo
+```
+
+Não `estoqueMininmo`.
+
+**2. Nome da coluna quantidade**
+
+O nome correto é:
+
+```sql
+quantidade
+```
+
+Não `quantide`.
+
+**3. Recuperação do resultado do COUNT(*)**
+
+O correto é:
+
+```java
+total = rs.getInt("total");
+```
+
+Não:
+
+```java
+total = rs.getInt(total);
+```
+
+O método `getInt()` pode receber o nome da coluna ou seu índice numérico. Como a consulta definiu `AS total`, utilizamos o nome da coluna.
+
+**4. Criação do objeto ProdutoController**
+
+O correto é:
+
+```java
+ProdutoController controllerProduto = new ProdutoController();
+```
+
+Em Java, `new` deve ser escrito com letras minúsculas.
+
+**5. Encerramento do programa**
+
+É preferível utilizar:
+
+```java
+if (resposta == JOptionPane.YES_OPTION)
+```
+
+em vez de comparar diretamente com `0`, pois o código fica mais legível.
+
+### Boa prática — Fechamento das conexões
+
+Nos exemplos da aula, os objetos `ResultSet`, `PreparedStatement` e `Connection` são fechados manualmente:
 
 ```java
 rs.close();
@@ -504,187 +655,41 @@ stmt.close();
 con.close();
 ```
 
-Fecha os recursos utilizados na consulta ao banco de dados:
+Isso é importante porque libera recursos utilizados pelo banco de dados.
 
-- `ResultSet`: libera o resultado da consulta.
-- `PreparedStatement`: libera o comando preparado.
-- `Connection`: encerra a conexão com o banco.
-
-Já o comando:
-
-```java
-document.close();
-```
-
-Finaliza o documento PDF e grava seu conteúdo.
-
-Ele está dentro do `finally`, que é executado mesmo quando ocorre uma exceção durante o processamento.
-
-**Abrindo o arquivo PDF**
-
-```java
-Desktop.getDesktop().open(new File("produtos.pdf"));
-```
-
-Utiliza a classe `Desktop` para abrir o arquivo no programa padrão do sistema operacional para leitura de PDFs.
-
-Por exemplo, o Windows pode abrir o arquivo no navegador ou em um leitor de PDF instalado.
+Em projetos mais robustos, é recomendável utilizar `try-with-resources`, que fecha esses recursos automaticamente, inclusive quando ocorre uma exceção.
 
 ---
 
-**Testando os botões**
+## 8. Testando o funcionamento do Dashboard
 
-Agora vamos testar as duas funcionalidades diretamente na aplicação.
+Depois de concluir as alterações, execute o projeto BL-PDV.
 
-**Teste do botão Limpar**
+Faça os seguintes testes:
 
-1. Execute o projeto.
-2. Abra a tela de produtos.
-3. Preencha alguns campos com informações.
-4. Clique no botão Limpar.
-5. Verifique se todos os campos foram apagados.
-6. Confira se o campo de código de barras recebeu o foco.
-7. Verifique se Adicionar ficou habilitado e Editar e Deletar ficaram desabilitados.
+1. Verifique se a tela principal abre normalmente.
+2. Confira se o indicador de produtos apresenta a quantidade total cadastrada.
+3. Cadastre produtos com quantidades diferentes.
+4. Configure alguns produtos com quantidade abaixo ou igual ao estoque mínimo.
+5. Cadastre ou altere um produto para quantidade zero.
+6. Execute novamente a aplicação e confira os três indicadores.
+7. Clique no botão `Sair`.
+8. Selecione `Não` e confira se o sistema continua aberto.
+9. Clique novamente em `Sair` e selecione `Sim` para encerrar a aplicação.
 
-<badge color="success">Resultado esperado</badge>
-
-A tela deve retornar ao estado inicial, pronta para cadastrar outro produto.
-
-**Teste do botão Gerar Relatório**
-
-Antes do teste, certifique-se de que existem produtos cadastrados na tabela `produtos`.
-
-1. Execute o projeto.
-2. Abra a tela de produtos.
-3. Clique no botão Gerar Relatório.
-4. Aguarde a criação do arquivo.
-5. Verifique se o leitor padrão de PDF foi aberto.
-6. Confira as informações exibidas no relatório.
-
-<badge color="success">Resultado esperado</badge>
-
-O arquivo `produtos.pdf` deve apresentar:
-
-- Título centralizado.
-- Data e horário de emissão.
-- Tabela com quatro colunas.
-- Produtos organizados em ordem alfabética.
-- Total de registros listados.
-
-**Conferindo o PDF**
-
-O relatório deverá apresentar uma estrutura semelhante a esta:
-
-| Produto | Categoria | Preço Venda | Quantidade |
-|---|---|---:|---:|
-| Arroz 5kg | Alimentos | 28.90 | 20 |
-| Café 500g | Alimentos | 18.50 | 15 |
-| Detergente | Limpeza | 3.50 | 30 |
-
-<text color="secondary" size="xs">Dados ilustrativos para demonstrar a aparência do relatório.</text>
-
-**Observação:** se o PDF não abrir, verifique primeiro se ele foi criado no diretório de trabalho da aplicação. Também confira se existe um leitor de PDF associado ao sistema.
+**Observação sobre a atualização:** neste código, `atualizarDashboard()` é chamado durante a inicialização da tela principal. Portanto, os números são consultados quando o sistema abre. Se os produtos forem alterados enquanto a aplicação estiver aberta, será necessário chamar esse método novamente para atualizar os cards.
 
 ---
 
-## Observações técnicas importantes
+## Resumo Relâmpago — 10 linhas
 
-O código apresentado segue a lógica da aula. Existem alguns pontos que merecem atenção para evitar problemas durante a execução.
-
-**Nome do método**
-
-Na instrução inicial da aula aparece:
-
-```java
-controllerProduto.gerarRelatorioProduto();
-```
-
-Mas o método efetivamente declarado no controller é:
-
-```java
-public void gerarRelatorioProdutos()
-```
-
-A chamada correta é a que utiliza `Produtos`, no plural:
-
-```java
-controllerProduto.gerarRelatorioProdutos();
-```
-
-Os nomes precisam ser exatamente iguais para o Java localizar o método.
-
-**Verificação da conexão com o banco**
-
-O método utiliza:
-
-```java
-Connection con = database.conectar();
-```
-
-Se a conexão falhar e retornar `null`, a próxima instrução poderá gerar uma `NullPointerException`.
-
-Em uma versão mais robusta, é importante verificar se a conexão foi estabelecida antes de executar a consulta.
-
-**Fechamento dos recursos**
-
-O código da aula fecha os recursos manualmente. Uma boa prática é utilizar `try-with-resources`, que fecha automaticamente conexões, comandos e resultados, inclusive quando ocorre uma exceção.
-
-Isso será especialmente útil quando o projeto crescer.
-
-**Abertura do PDF mesmo quando ocorre erro**
-
-No código atual, a tentativa de abrir `produtos.pdf` acontece depois do bloco de geração, mesmo que tenha ocorrido uma falha.
-
-Isso pode fazer o programa tentar abrir um PDF antigo ou inexistente.
-
-Em uma implementação mais segura, a abertura deve acontecer somente depois que a geração do arquivo for concluída com sucesso.
-
-**Sobrescrita do arquivo**
-
-O nome utilizado é sempre:
-
-```java
-produtos.pdf
-```
-
-Portanto, cada nova geração substitui o relatório anterior, caso o arquivo já exista.
-
-Se futuramente quisermos guardar o histórico dos relatórios, poderemos incluir a data e o horário no nome do arquivo.
-
----
-
-# Resumo do funcionamento
-
-| Botão | Método executado | Responsabilidade |
-|---|---|---|
-| Limpar | `limparCampos()` | Limpa os campos e redefine os botões. |
-| Gerar Relatório | `gerarRelatorioProdutos()` | Consulta os produtos, cria o PDF e abre o arquivo. |
-
-**Relação com o CRUD**
-
-O módulo de produtos agora possui as operações fundamentais do CRUD:
-
-| Operação | Método | Função |
-|---|---|---|
-| Create | `adicionar()` | Cadastrar produto. |
-| Read | `buscarCodigoBarras()` / `buscarProduto()` | Consultar produto. |
-| Update | `editar()` | Atualizar produto. |
-| Delete | `deletar()` | Excluir produto. |
-
-O relatório é uma funcionalidade adicional de consulta e apresentação dos dados, enquanto o botão Limpar é uma funcionalidade de apoio à utilização do formulário.
-
----
-
-**Resumo Relâmpago**
-
-1. `btnLimpar` é o botão responsável por limpar os campos do formulário.
-2. Seu evento executa o método `limparCampos()`.
-3. O método apaga os dados e redefine o estado dos botões.
-4. `btnRelatorio` é o botão responsável por gerar o relatório de produtos.
-5. Seu evento chama `controllerProduto.gerarRelatorioProdutos()`.
-6. A biblioteca OpenPDF permite criar documentos PDF pelo Java.
-7. `PdfPTable` cria tabelas e `PdfPCell` representa suas células.
-8. `ResultSet` permite percorrer os registros retornados pelo MySQL.
-9. `SimpleDateFormat` formata a data e o horário de emissão.
-10. `Desktop.getDesktop().open()` abre o PDF no programa padrão do sistema.
-
+1. O Dashboard apresenta informações importantes do sistema por meio de indicadores visuais.
+2. O BL-PDV possui três cards: produtos cadastrados, estoque baixo e estoque zerado.
+3. Os componentes `JLabel` exibem os números consultados no banco de dados.
+4. O objeto `ProdutoController` permite acessar os métodos responsáveis pelas consultas.
+5. O método `atualizarDashboard()` atualiza os valores apresentados nos três cards.
+6. A função SQL `COUNT(*)` conta a quantidade de registros encontrados.
+7. A cláusula `WHERE` filtra os registros de acordo com as condições estabelecidas.
+8. O `ResultSet` permite recuperar os resultados retornados pelas consultas JDBC.
+9. O `JOptionPane.showConfirmDialog()` apresenta uma janela para confirmar a saída.
+10. O comando `System.exit(0)` encerra a aplicação Java quando o usuário confirma a saída.
