@@ -1,6 +1,6 @@
 # BL-PDV — Dashboard, Indicadores de Estoque e Botão Sair
 
-## 1. Criação do Dashboard na tela principal
+## Criação do Dashboard na tela principal
 
 Nesta etapa do projeto BL-PDV, vamos adicionar um **Dashboard** à tela principal (`Main.java`). Ele exibirá indicadores importantes sobre os produtos cadastrados no banco de dados.
 
@@ -12,7 +12,7 @@ O Dashboard terá três cards:
 
 Esses indicadores serão consultados diretamente no MySQL e apresentados na interface usando componentes Swing.
 
-### 1.1. Criando o primeiro card — Produtos
+## Criando o primeiro card — Produtos
 
 No Eclipse, abra `Main.java` e acesse a aba **Design**.
 
@@ -35,7 +35,7 @@ No campo que exibirá o número, clique em **Convert field to local** para trans
 
 Porque o número exibido não será fixo. Ele será atualizado conforme a quantidade de produtos existente no banco de dados.
 
-### 1.2. Criando o segundo card — Estoque baixo
+## Criando o segundo card — Estoque baixo
 
 Copie o primeiro `JPanel` e cole uma segunda versão ao lado dele.
 
@@ -52,7 +52,7 @@ No JLabel que apresenta o número:
 1. Clique em **Convert field to local**.
 2. Defina a variável como `lblDashRepor`.
 
-### 1.3. Criando o terceiro card — Sem estoque
+## Criando o terceiro card — Sem estoque
 
 Copie novamente o painel e coloque-o ao lado do segundo.
 
@@ -69,13 +69,13 @@ No JLabel que apresenta o número:
 1. Clique em **Convert field to local**.
 2. Defina a variável como `lblDashZerado`.
 
-### Resultado esperado
+**Resultado esperado**
 
 A tela principal terá três indicadores visuais, cada um apresentando uma informação diferente sobre o estoque.
 
 ---
 
-## 2. Criando o objeto ProdutoController na classe Main
+# Criando o objeto ProdutoController na classe Main
 
 Para consultar os dados do banco de dados, a classe `Main` precisa utilizar os métodos da classe `ProdutoController`.
 
@@ -103,7 +103,7 @@ controllerProduto.contarEstoqueZerado();
 
 ---
 
-## 3. Criando o método atualizarDashboard()
+# Criando o método atualizarDashboard()
 
 Ainda na classe `Main.java`, localize o construtor `Main()`.
 
@@ -135,7 +135,7 @@ private void atualizarDashboard() {
 }
 ```
 
-### 3.1. Entendendo o método
+**Entendendo o método**
 
 **Primeiro indicador:**
 
@@ -167,7 +167,7 @@ lblDashZerado.setText(String.valueOf(estoqueZerado));
 
 Consulta quantos produtos estão sem nenhuma unidade disponível e apresenta o resultado no terceiro card.
 
-### 3.2. O que significa private?
+## O que significa private?
 
 A palavra-chave `private` determina que o método só pode ser acessado diretamente de dentro da própria classe.
 
@@ -175,7 +175,7 @@ Nesse caso, `atualizarDashboard()` é um método interno da classe `Main`, utili
 
 ---
 
-## 4. Criando os métodos de consulta na ProdutoController
+## Criando os métodos de consulta na ProdutoController
 
 Agora vamos acessar `ProdutoController.java`.
 
@@ -183,7 +183,7 @@ No final da classe, antes da última chave `}`, serão adicionados três método
 
 Esses métodos utilizam SQL e JDBC para executar as consultas.
 
-### 4.1. Primeiro método — Contar todos os produtos
+## Primeiro método — Contar todos os produtos
 
 Adicione:
 
@@ -278,7 +278,7 @@ Se ocorrer algum erro, o `catch` apresenta a mensagem no console e retorna `0`.
 
 **Observação importante:** como `COUNT(*)` retorna uma linha mesmo quando não existem produtos, o resultado será zero quando a tabela estiver vazia.
 
-### 4.2. Segundo método — Contar produtos com estoque baixo
+## Segundo método — Contar produtos com estoque baixo
 
 Adicione:
 
@@ -347,7 +347,7 @@ Nesse exemplo, o método retornaria `2`, pois dois produtos possuem estoque maio
 
 Porque os produtos com quantidade zero devem aparecer somente no indicador de estoque zerado, evitando que sejam contabilizados também no card de estoque baixo.
 
-### 4.3. Terceiro método — Contar produtos sem estoque
+## Terceiro método — Contar produtos sem estoque
 
 Adicione:
 
@@ -396,7 +396,7 @@ A consulta conta todos os registros da tabela `produtos` cuja coluna `quantidade
 
 O resultado será utilizado no card `Sem Estoque`.
 
-### 4.4. Diferença entre os três métodos
+# Diferença entre os três métodos
 
 | Método | O que conta |
 |---|---|
@@ -408,13 +408,13 @@ Os três métodos retornam um valor do tipo `int`, que será apresentado nos res
 
 ---
 
-## 5. Criando o botão Sair
+# Criando o botão Sair
 
 Agora vamos adicionar à interface um botão para encerrar o sistema.
 
 No Eclipse, abra `Main.java` e acesse a aba **Design**.
 
-### 5.1. Configurando o botão
+## Configurando o botão
 
 1. Copie o botão `Produtos` e cole uma nova versão na área desejada do painel lateral.
 2. Altere o texto para `Sair`.
@@ -423,7 +423,7 @@ No Eclipse, abra `Main.java` e acesse a aba **Design**.
 5. Na propriedade `variable`, defina `btnSair`.
 6. Clique em **Convert field to local** para disponibilizar o componente como variável local, conforme a configuração utilizada na aula.
 
-### 5.2. Programando o evento do botão
+## Programando o evento do botão
 
 Dê dois cliques no botão `Sair` para abrir o evento `actionPerformed`.
 
@@ -450,7 +450,7 @@ Também será necessário importar a classe `JOptionPane` no início do arquivo:
 import javax.swing.JOptionPane;
 ```
 
-### 5.3. Entendendo o código
+**Entendendo o código**
 
 **Exibindo a confirmação:**
 
@@ -496,15 +496,15 @@ Se selecionar **Não**, a condição será falsa e a aplicação continuará abe
 
 ---
 
-## 6. Conceitos importantes desta aula
+## Conceitos importantes desta aula
 
-### 6.1. Dashboard
+**Dashboard**
 
 Um Dashboard é uma área visual que apresenta informações importantes de um sistema por meio de indicadores, gráficos, tabelas ou cards.
 
 No BL-PDV, ele permite visualizar rapidamente a situação do estoque sem precisar abrir a tela de produtos.
 
-### 6.2. JLabel e setText()
+**JLabel e setText()**
 
 O `JLabel` é um componente Swing utilizado para apresentar textos ou imagens na interface.
 
@@ -524,7 +524,7 @@ String.valueOf(totalProdutos);
 
 para convertê-los em texto.
 
-### 6.3. COUNT(*) no SQL
+**COUNT(*) no SQL**
 
 A função `COUNT(*)` retorna a quantidade de registros encontrados em uma consulta.
 
@@ -539,7 +539,7 @@ Se a tabela possuir 15 registros, o resultado será `15`.
 
 Quando combinada com `WHERE`, a função conta somente os registros que atendem à condição.
 
-### 6.4. ResultSet
+**ResultSet**
 
 O `ResultSet` representa os dados retornados por uma consulta SQL executada pelo JDBC.
 
@@ -565,13 +565,13 @@ rs.getDouble("precoVenda");
 
 Cada método recupera o conteúdo da coluna indicada, convertendo-o para o tipo correspondente.
 
-### 6.5. JOptionPane
+**JOptionPane**
 
 `JOptionPane` é uma classe do Swing que permite apresentar janelas de diálogo, como mensagens informativas, alertas, erros e confirmações.
 
 Neste projeto, foi utilizado `showConfirmDialog()` para confirmar a saída do sistema.
 
-### 6.6. System.exit()
+**System.exit()**
 
 O comando:
 
@@ -583,47 +583,7 @@ encerra a aplicação Java.
 
 O número `0` indica encerramento normal. Outros valores podem ser utilizados para indicar situações de encerramento diferentes.
 
----
-
-## 7. Observações importantes e correções no código
-
-Durante a montagem dos métodos do Dashboard, alguns nomes e comandos precisam estar corretos para que as consultas funcionem.
-
-**1. Nome da coluna de estoque mínimo**
-
-O nome correto utilizado no projeto é:
-
-```sql
-estoqueMinimo
-```
-
-Não `estoqueMininmo`.
-
-**2. Nome da coluna quantidade**
-
-O nome correto é:
-
-```sql
-quantidade
-```
-
-Não `quantide`.
-
-**3. Recuperação do resultado do COUNT(*)**
-
-O correto é:
-
-```java
-total = rs.getInt("total");
-```
-
-Não:
-
-```java
-total = rs.getInt(total);
-```
-
-O método `getInt()` pode receber o nome da coluna ou seu índice numérico. Como a consulta definiu `AS total`, utilizamos o nome da coluna.
+---
 
 **4. Criação do objeto ProdutoController**
 
@@ -645,7 +605,7 @@ if (resposta == JOptionPane.YES_OPTION)
 
 em vez de comparar diretamente com `0`, pois o código fica mais legível.
 
-### Boa prática — Fechamento das conexões
+**Boa prática — Fechamento das conexões**
 
 Nos exemplos da aula, os objetos `ResultSet`, `PreparedStatement` e `Connection` são fechados manualmente:
 
@@ -661,7 +621,7 @@ Em projetos mais robustos, é recomendável utilizar `try-with-resources`, que f
 
 ---
 
-## 8. Testando o funcionamento do Dashboard
+**Testando o funcionamento do Dashboard**
 
 Depois de concluir as alterações, execute o projeto BL-PDV.
 
@@ -681,7 +641,7 @@ Faça os seguintes testes:
 
 ---
 
-## Resumo Relâmpago — 10 linhas
+**Resumo Relâmpago**
 
 1. O Dashboard apresenta informações importantes do sistema por meio de indicadores visuais.
 2. O BL-PDV possui três cards: produtos cadastrados, estoque baixo e estoque zerado.
