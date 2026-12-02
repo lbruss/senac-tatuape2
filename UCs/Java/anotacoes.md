@@ -1,6 +1,6 @@
 # BL-PDV — Cadastro de Clientes (Última Etapa do Projeto)
 
-## 1. Objetivo da etapa
+**Objetivo da etapa**
 
 Nesta última etapa do projeto **BL-PDV**, será desenvolvida a janela de cadastro de clientes, utilizando como referência a janela de fornecedores (`frmFornecedor`).
 
@@ -8,7 +8,7 @@ A ideia é reaproveitar a estrutura e a lógica já utilizadas no cadastro de fo
 
 Com essa implementação, o sistema passa a ter mais uma funcionalidade de gerenciamento de cadastros.
 
-### Funcionalidades da janela de clientes
+**Funcionalidades da janela de clientes**
 
 A janela permitirá:
 
@@ -20,7 +20,7 @@ A janela permitirá:
 - **Acessar site:** abrir o endereço informado no navegador.
 - **Gerar relatório:** criar um arquivo PDF com os clientes cadastrados.
 
-### Arquivos criados no Eclipse
+## Arquivos criados no Eclipse
 
 Foram criados três arquivos principais:
 
@@ -34,7 +34,7 @@ Também foi necessário adicionar o comando SQL para criar a tabela `clientes` n
 
 ---
 
-## 2. Criando a tabela clientes no MySQL Workbench
+## Criando a tabela clientes no MySQL Workbench
 
 Antes de utilizar a janela no Eclipse, é necessário criar a tabela responsável por armazenar os dados dos clientes.
 
@@ -51,7 +51,7 @@ CREATE TABLE clientes (
 ) DEFAULT CHARSET = utf8;
 ```
 
-### Entendendo a estrutura da tabela
+**Entendendo a estrutura da tabela**
 
 | Campo | Tipo | Função |
 |---|---|---|
@@ -75,13 +75,13 @@ CREATE TABLE clientes (
 
 ---
 
-## 3. Classe Main.java — Acesso à janela de clientes
+## Classe Main.java — Acesso à janela de clientes
 
 A classe `Main.java`, localizada no pacote `view`, representa a janela principal do BL-PDV.
 
 Nela, foi adicionado um botão chamado `btnClientes`, responsável por abrir a janela de cadastro de clientes.
 
-### Código do botão Clientes
+**Código do botão Clientes**
 
 ```java
 JButton btnClientes = new JButton("Clientes");
@@ -107,7 +107,7 @@ btnClientes.setBounds(10, 206, 176, 41);
 panelLateral.add(btnClientes);
 ```
 
-### Entendendo o código
+**Entendendo o código**
 
 1. `new JButton("Clientes")`: cria o botão com o texto Clientes.
 2. `addActionListener()`: registra um evento para detectar quando o usuário clicar no botão.
@@ -121,7 +121,7 @@ panelLateral.add(btnClientes);
 
 **Resultado:** ao clicar em Clientes no menu lateral do BL-PDV, a janela de cadastro será aberta.
 
-### Outros recursos presentes na Main.java
+**Outros recursos presentes na Main.java**
 
 Além do botão de clientes, a classe principal também possui:
 
@@ -135,13 +135,13 @@ O Dashboard utiliza os métodos da classe `ProdutoController` para apresentar a 
 
 ---
 
-## 4. Classe Cliente.java — Modelo de dados
+### Classe Cliente.java — Modelo de dados
 
 A classe `Cliente.java`, localizada no pacote `model`, representa os dados de um cliente.
 
 Ela funciona como um modelo que organiza as informações que serão utilizadas pelo restante do sistema.
 
-### Código completo
+**Código completo**
 
 ```java
 package model;
@@ -198,7 +198,7 @@ public class Cliente {
 }
 ```
 
-### Atributos da classe
+**Atributos da classe**
 
 Os atributos representam as informações armazenadas na tabela `clientes`.
 
@@ -212,7 +212,7 @@ Todos os atributos são `private`, ou seja, não podem ser acessados diretamente
 
 Para acessar ou modificar esses valores, são utilizados os métodos Getters e Setters.
 
-### Getters e Setters
+**Getters e Setters**
 
 **Getter:** método responsável por retornar o valor de um atributo.
 
@@ -240,7 +240,7 @@ O parâmetro `nome` recebe o valor informado, enquanto `this.nome` representa o 
 
 Esse mecanismo faz parte do encapsulamento, um dos princípios da Programação Orientada a Objetos.
 
-### Exemplo de utilização
+**Exemplo de utilização**
 
 ```java
 Cliente cliente = new Cliente();
@@ -257,13 +257,13 @@ Nesse exemplo, criamos um objeto `Cliente`, armazenamos algumas informações ne
 
 ---
 
-## 5. Classe frmCliente.java — Interface gráfica
+## Classe frmCliente.java — Interface gráfica
 
 A classe `frmCliente.java`, localizada no pacote `view`, é responsável pela janela de cadastro e gerenciamento de clientes.
 
 Ela foi desenvolvida utilizando Java Swing, com a biblioteca FlatLaf para personalizar a aparência da interface.
 
-### 5.1. Estrutura inicial
+**Estrutura inicial**
 
 ```java
 package view;
@@ -312,7 +312,7 @@ Os imports disponibilizam as classes e funcionalidades utilizadas na janela.
 | `Cliente` | Permite armazenar os dados do cliente em um objeto |
 | `Validador` | Controla o preenchimento dos campos |
 
-### 5.2. Declaração da classe e dos componentes
+**Declaração da classe e dos componentes**
 
 ```java
 public class frmCliente extends JDialog {
@@ -367,7 +367,7 @@ Os componentes são declarados como atributos da classe para que possam ser util
 
 `serialVersionUID` é um identificador utilizado pelo mecanismo de serialização do Java.
 
-### 5.3. Método main da janela
+**Método main da janela**
 
 ```java
 public static void main(String[] args) {
@@ -394,7 +394,7 @@ Esse método permite executar a janela de clientes individualmente, sem precisar
 - `setVisible(true)`: exibe a janela.
 - `try/catch`: permite capturar e apresentar erros ocorridos durante a inicialização.
 
-### 5.4. Construtor da janela
+**Construtor da janela**
 
 ```java
 public frmCliente() {
@@ -441,11 +441,11 @@ O segundo representa o cliente cujos dados serão preenchidos e enviados ao cont
 
 ---
 
-## 6. Campos de identificação e cadastro
+## Campos de identificação e cadastro
 
 A janela possui campos para identificar e preencher os dados do cliente.
 
-### Campo ID
+**Campo ID**
 
 ```java
 lblIDCli = new JLabel("ID");
@@ -464,7 +464,7 @@ O ID é preenchido automaticamente quando um cliente é localizado.
 
 Por isso, o campo é desabilitado para impedir que o usuário altere manualmente o identificador.
 
-### Campo Nome
+**Campo Nome**
 
 ```java
 textNomeCli = new JTextField();
@@ -480,7 +480,7 @@ O campo recebe o nome do cliente.
 
 O `Validador` limita o preenchimento a 50 caracteres e utiliza a configuração `"texto"` para aplicar a validação correspondente.
 
-### Campo Telefone
+**Campo Telefone**
 
 ```java
 textFoneCli = new JTextField();
@@ -494,7 +494,7 @@ textFoneCli.setDocument(new Validador(20));
 
 Recebe o telefone do cliente e limita a quantidade de caracteres a 20.
 
-### Campo E-mail
+**Campo E-mail**
 
 ```java
 textEmailCli = new JTextField();
@@ -508,7 +508,7 @@ textEmailCli.setDocument(new Validador(50));
 
 Recebe o endereço de e-mail, permitindo até 50 caracteres.
 
-### Campo Site
+**Campo Site**
 
 ```java
 textSiteCli = new JTextField();
@@ -524,7 +524,7 @@ Recebe o endereço do site do cliente.
 
 ---
 
-## 7. Botão Adicionar — Cadastro de clientes
+**Botão Adicionar — Cadastro de clientes**
 
 O botão Adicionar envia os dados preenchidos na interface para o banco de dados.
 
@@ -578,7 +578,7 @@ btnAdicionarCli.addActionListener(new ActionListener() {
 });
 ```
 
-### Entendendo a validação
+**Entendendo a validação**
 
 Antes de cadastrar, o programa verifica se os campos obrigatórios foram preenchidos.
 
@@ -598,7 +598,7 @@ Esse comando posiciona o cursor no campo Nome.
 
 A mesma lógica é utilizada para verificar o telefone.
 
-### Transferência dos dados para o objeto
+**Transferência dos dados para o objeto**
 
 ```java
 cliente.setNome(textNomeCli.getText());
@@ -611,7 +611,7 @@ Aqui acontece a transferência das informações da interface gráfica para o ob
 
 Cada `getText()` recupera o conteúdo de um campo, enquanto cada `set...()` armazena esse conteúdo no atributo correspondente do objeto.
 
-### Envio para o controller
+**Envio para o controller**
 
 ```java
 controller.Adicionar(cliente);
@@ -627,7 +627,7 @@ limparCampos();
 
 **Observação importante:** no código apresentado, `Adicionar()` não retorna um resultado que confirme se o cadastro foi realizado. Por isso, a mensagem de sucesso aparece mesmo que ocorra algum erro no banco de dados. Em uma versão mais robusta, o método deve retornar `boolean`, e a interface deve apresentar a mensagem de sucesso somente quando a operação realmente funcionar.
 
-### Configurações visuais do botão
+**Configurações visuais do botão**
 
 ```java
 btnAdicionarCli.setCursor(
@@ -649,11 +649,11 @@ O botão utiliza um ícone de adição, apresenta uma dica ao passar o mouse e a
 
 ---
 
-## 8. Botão Limpar — Limpeza dos campos
+### Botão Limpar — Limpeza dos campos
 
 O botão Limpar apaga as informações preenchidas na janela, permitindo iniciar um novo cadastro ou uma nova busca.
 
-### Código do evento
+**Código do evento**
 
 ```java
 btnLimparCli = new JButton("");
@@ -681,7 +681,7 @@ getContentPane().add(btnLimparCli);
 
 Ao clicar, o botão chama o método `limparCampos()`.
 
-### Método limparCampos()
+**Método limparCampos()**
 
 ```java
 void limparCampos() {
@@ -704,11 +704,11 @@ Depois, habilita novamente o botão Adicionar.
 
 ---
 
-## 9. Botão Buscar — Localização de clientes
+## Botão Buscar — Localização de clientes
 
 O botão Buscar permite procurar um cliente pelo nome informado.
 
-### Código do evento
+**Código do evento**
 
 ```java
 btnBuscarCli = new JButton("Buscar");
@@ -758,7 +758,7 @@ btnBuscarCli.addActionListener(new ActionListener() {
 });
 ```
 
-### Funcionamento da busca
+**Funcionamento da busca**
 
 Primeiramente, o programa verifica se o campo Nome foi preenchido.
 
@@ -778,7 +778,7 @@ Cliente cliente = controller.buscar(nome);
 
 O método `buscar()` consulta o banco de dados e retorna um objeto `Cliente` quando encontra um registro.
 
-### Verificação do resultado
+**Verificação do resultado**
 
 ```java
 if (cliente != null)
@@ -788,7 +788,7 @@ Verifica se a busca encontrou algum cliente.
 
 Se o objeto não for `null`, significa que os dados foram encontrados e podem ser apresentados nos campos da interface.
 
-### Preenchimento automático
+**Preenchimento automático**
 
 ```java
 textIDCli.setText(String.valueOf(cliente.getIdCliente()));
@@ -814,11 +814,11 @@ O botão Adicionar é desabilitado para evitar que o usuário cadastre novamente
 
 ---
 
-## 10. Botão Editar — Alteração dos dados
+## Botão Editar — Alteração dos dados
 
 O botão Editar permite modificar as informações de um cliente já cadastrado.
 
-### Código do evento
+**Código do evento**
 
 ```java
 btnEditarCli = new JButton("");
@@ -886,7 +886,7 @@ btnEditarCli.addActionListener(new ActionListener() {
 });
 ```
 
-### Funcionamento
+**Funcionamento**
 
 Antes de editar, o programa verifica os campos preenchidos.
 
@@ -924,11 +924,11 @@ Ao terminar, a interface apresenta a mensagem e limpa os campos.
 
 ---
 
-## 11. Botão Acessar — Abrir o site do cliente
+**Botão Acessar — Abrir o site do cliente**
 
 O botão Acessar permite abrir no navegador o endereço informado no campo Site.
 
-### Código do evento
+**Código do evento**
 
 ```java
 btnAcessar2 = new JButton("Acessar");
@@ -947,7 +947,7 @@ Primeiro, o programa recupera o conteúdo do campo Site e armazena na variável 
 
 Depois, chama o método `link()`.
 
-### Método link()
+**Método link()**
 
 ```java
 private void link(String url) {
@@ -986,11 +986,11 @@ O endereço deve ser informado em um formato válido, preferencialmente incluind
 
 ---
 
-## 12. Botão Gerar Relatório — PDF de clientes
+## Botão Gerar Relatório — PDF de clientes
 
 O botão Relatório permite gerar um documento PDF contendo os clientes cadastrados no banco de dados.
 
-### Código do evento
+**Código do evento**
 
 ```java
 btnRelatorioCli = new JButton("");
@@ -1014,7 +1014,7 @@ controller.gerarRelatorioClientes();
 
 A alteração deve ser feita tanto na classe `ClienteController` quanto na chamada realizada pela interface.
 
-### Configurações visuais
+**Configurações visuais**
 
 ```java
 btnRelatorioCli.setToolTipText("Gerar relatório");
@@ -1036,11 +1036,11 @@ O botão utiliza o ícone de PDF e apresenta a dica Gerar relatório.
 
 ---
 
-## 13. Botão Excluir — Remoção de clientes
+## Botão Excluir — Remoção de clientes
 
 O botão Excluir permite remover um cliente já cadastrado.
 
-### Código do evento
+**Código do evento**
 
 ```java
 btnDeletarCli = new JButton("");
@@ -1084,7 +1084,7 @@ btnDeletarCli.addActionListener(new ActionListener() {
 });
 ```
 
-### Funcionamento da exclusão
+**Funcionamento da exclusão**
 
 Primeiro, o programa verifica se o campo Nome está preenchido.
 
@@ -1096,7 +1096,7 @@ int idCliente = Integer.parseInt(textIDCli.getText());
 
 O ID será utilizado para identificar exatamente qual registro deve ser removido.
 
-### Confirmação antes de excluir
+**Confirmação antes de excluir**
 
 ```java
 int resposta = JOptionPane.showConfirmDialog(
@@ -1129,13 +1129,13 @@ Depois, limpa os campos e apresenta a mensagem de confirmação.
 
 ---
 
-## 14. Classe ClienteController.java — Operações com o banco de dados
+**Classe ClienteController.java — Operações com o banco de dados**
 
 A classe `ClienteController.java`, localizada no pacote `controller`, é responsável por realizar as operações de cadastro, consulta, edição, exclusão e geração do relatório.
 
 Ela faz a comunicação entre a interface gráfica e o banco de dados MySQL.
 
-### 14.1. Importações
+**Importações**
 
 ```java
 package controller;
@@ -1185,7 +1185,7 @@ Essas importações permitem trabalhar com banco de dados, arquivos, datas e ger
 | `PdfPTable` | Cria tabelas no PDF |
 | `PdfWriter` | Escreve o conteúdo no arquivo PDF |
 
-### 14.2. Criação do objeto Database
+**Criação do objeto Database**
 
 ```java
 public class ClienteController {
@@ -1198,11 +1198,11 @@ O objeto `database` permite utilizar os métodos da classe `Database`, principal
 
 ---
 
-## 15. Método Adicionar — INSERT
+**Método Adicionar — INSERT**
 
 O método `Adicionar()` insere um novo cliente na tabela `clientes`.
 
-### Código
+**Código**
 
 ```java
 public void Adicionar(Cliente cliente) {
@@ -1235,7 +1235,7 @@ public void Adicionar(Cliente cliente) {
 }
 ```
 
-### Entendendo o comando SQL
+**Entendendo o comando SQL**
 
 ```sql
 INSERT INTO clientes (nome, fone, email, site)
@@ -1248,7 +1248,7 @@ Os pontos de interrogação representam parâmetros que serão preenchidos pelo 
 
 Não é necessário informar o campo `idCliente`, pois ele é gerado automaticamente pelo `AUTO_INCREMENT`.
 
-### PreparedStatement
+**PreparedStatement**
 
 ```java
 PreparedStatement stmt = con.prepareStatement(sql);
@@ -1274,7 +1274,7 @@ Cada número representa a posição de um ponto de interrogação no comando SQL
 | 3 | E-mail |
 | 4 | Site |
 
-### Execução
+**Execução**
 
 ```java
 stmt.executeUpdate();
@@ -1293,11 +1293,11 @@ con.close();
 
 ---
 
-## 16. Método buscar — SELECT
+**Método buscar — SELECT**
 
 O método `buscar()` consulta a tabela `clientes` e procura registros pelo nome.
 
-### Código
+**Código**
 
 ```java
 public Cliente buscar(String nome) {
@@ -1346,7 +1346,7 @@ public Cliente buscar(String nome) {
 }
 ```
 
-### Entendendo o SELECT
+**Entendendo o SELECT**
 
 ```sql
 SELECT idCliente, nome, fone, email, site
@@ -1359,7 +1359,7 @@ WHERE nome LIKE ?
 - `WHERE`: estabelece uma condição para filtrar os resultados.
 - `LIKE`: permite realizar buscas por correspondência de texto.
 
-### Utilização do LIKE
+**Utilização do LIKE**
 
 ```java
 stmt.setString(1, "%" + nome + "%");
@@ -1373,7 +1373,7 @@ Exemplo:
 
 Se existir o cliente `Bruss Loza`, uma busca por `Bruss` poderá encontrar esse registro.
 
-### ResultSet
+**ResultSet**
 
 ```java
 ResultSet rs = stmt.executeQuery();
@@ -1397,7 +1397,7 @@ cliente = new Cliente();
 
 Depois, utiliza os métodos `set...()` para preencher os atributos com os valores retornados pelo banco.
 
-### Retorno
+**Retorno**
 
 ```java
 return cliente;
@@ -1411,11 +1411,11 @@ Se não encontrar nenhum registro, o objeto continuará com valor `null`.
 
 ---
 
-## 17. Método editarCliente — UPDATE
+**Método editarCliente — UPDATE**
 
 O método `editarCliente()` atualiza as informações de um cliente já cadastrado.
 
-### Código
+**Código**
 
 ```java
 public void editarCliente(Cliente cliente) {
@@ -1451,7 +1451,7 @@ public void editarCliente(Cliente cliente) {
 }
 ```
 
-### Entendendo o UPDATE
+**Entendendo o UPDATE**
 
 ```sql
 UPDATE clientes
@@ -1467,7 +1467,7 @@ O comando `UPDATE` modifica informações de registros existentes.
 
 O `WHERE` é fundamental. Sem ele, o comando poderia modificar todos os registros da tabela.
 
-### Preenchimento dos parâmetros
+**Preenchimento dos parâmetros**
 
 Os quatro primeiros parâmetros representam os novos dados do cliente.
 
@@ -1487,7 +1487,7 @@ stmt.executeUpdate();
 
 ---
 
-## 18. Método gerarRelatorioClientes — Relatório em PDF
+**Método gerarRelatorioClientes — Relatório em PDF**
 
 O relatório permite visualizar os clientes cadastrados em um documento PDF.
 
@@ -1495,7 +1495,7 @@ O projeto utiliza a biblioteca OpenPDF para criar o arquivo.
 
 **Atenção:** no código recebido, o método está chamado `gerarRelatorioFornecedores()`. Como ele consulta a tabela `clientes` e gera um relatório de clientes, o nome correto para esta etapa é `gerarRelatorioClientes()`.
 
-### Código completo com o nome corrigido
+**Código completo com o nome corrigido**
 
 ```java
 public void gerarRelatorioClientes() {
@@ -1625,7 +1625,7 @@ public void gerarRelatorioClientes() {
 }
 ```
 
-### 18.1. Consulta ao banco de dados
+**Consulta ao banco de dados**
 
 ```sql
 SELECT nome, fone, email, site
@@ -1637,7 +1637,7 @@ O comando recupera os dados dos clientes cadastrados.
 
 `ORDER BY nome` organiza os registros em ordem alfabética pelo nome.
 
-### 18.2. Criação do documento
+**Criação do documento**
 
 ```java
 Document documento = new Document(PageSize.A4);
@@ -1656,7 +1656,7 @@ PdfWriter.getInstance(
 - `FileOutputStream`: permite gravar o arquivo no computador.
 - `PdfWriter.getInstance()`: associa o documento ao arquivo de saída.
 
-### 18.3. Abertura do documento
+**Abertura do documento**
 
 ```java
 documento.open();
@@ -1664,7 +1664,7 @@ documento.open();
 
 Abre o documento para receber os elementos que serão adicionados.
 
-### 18.4. Título do relatório
+**Título do relatório**
 
 ```java
 Font fonteTitulo = new Font(
@@ -1691,7 +1691,7 @@ Depois, o título é criado por meio de `Paragraph`.
 
 Por fim, `documento.add()` adiciona o título ao PDF.
 
-### 18.5. Data e horário de emissão
+**Data e horário de emissão**
 
 ```java
 DateTimeFormatter formatoDataHora =
@@ -1727,7 +1727,7 @@ data.setAlignment(Element.ALIGN_CENTER);
 documento.add(data);
 ```
 
-### 18.6. Criação da tabela
+**Criação da tabela**
 
 ```java
 PdfPTable tabela = new PdfPTable(4);
@@ -1749,7 +1749,7 @@ tabela.setWidthPercentage(100);
 
 Determina que a tabela ocupará 100% da largura disponível no documento.
 
-### 18.7. Cabeçalho da tabela
+**Cabeçalho da tabela**
 
 ```java
 tabela.addCell("Nome");
@@ -1760,7 +1760,7 @@ tabela.addCell("Site");
 
 Adiciona os títulos das quatro colunas.
 
-### 18.8. Preenchimento dos dados
+**Preenchimento dos dados**
 
 ```java
 int quantidade = 0;
@@ -1790,7 +1790,7 @@ A cada repetição:
 
 Quando não existem mais registros, o laço termina.
 
-### 18.9. Total de clientes
+**Total de clientes**
 
 ```java
 documento.add(tabela);
@@ -1819,7 +1819,7 @@ Depois, é criado um parágrafo com a quantidade total de clientes encontrados.
 
 `Element.ALIGN_RIGHT` alinha o total à direita.
 
-### 18.10. Finalização e abertura do PDF
+**Finalização e abertura do PDF**
 
 ```java
 documento.close();
@@ -1845,11 +1845,11 @@ O arquivo é localizado pelo caminho informado e aberto automaticamente no progr
 
 ---
 
-## 19. Método excluir — DELETE
+**Método excluir — DELETE**
 
 O método `excluir()` remove um cliente da tabela `clientes` utilizando seu ID.
 
-### Código
+**Código**
 
 ```java
 public void excluir(int idCliente) {
@@ -1879,7 +1879,7 @@ public void excluir(int idCliente) {
 }
 ```
 
-### Entendendo o DELETE
+**Entendendo o DELETE**
 
 ```sql
 DELETE FROM clientes
@@ -1911,13 +1911,13 @@ Por fim, o comando e a conexão são encerrados.
 
 ---
 
-## 20. Entendendo a relação entre as três classes
+**Entendendo a relação entre as três classes**
 
 O funcionamento do cadastro depende da comunicação entre `frmCliente`, `Cliente` e `ClienteController`.
 
 Cada classe possui uma responsabilidade específica.
 
-<escape>
+```
 ┌──────────────────────────────┐
 │          frmCliente          │
 │                              │
@@ -1951,9 +1951,9 @@ Cada classe possui uma responsabilidade específica.
 │         Tabela               │
 │          clientes            │
 └──────────────────────────────┘
-</escape>
+```
 
-### Resumo das responsabilidades
+## Resumo das responsabilidades
 
 **frmCliente — View**
 
@@ -1971,31 +1971,11 @@ Essa separação facilita a organização e a manutenção do sistema, pois cada
 
 ---
 
-## 21. Pontos importantes para revisar no código
-
-O código apresentado contém alguns detalhes que precisam ser ajustados ou considerados para que o cadastro funcione corretamente.
-
-| Local | Situação | Ajuste recomendado |
-|---|---|---|
-| `frmCliente` | O arquivo é chamado no texto como `frmClientes`, mas o código utiliza `frmCliente` | Manter o mesmo nome no arquivo, na classe e nas chamadas |
-| Botão Relatório | Chama `gerarRelatorioFornecedores()` | Renomear para `gerarRelatorioClientes()` |
-| Total do PDF | O texto original informa total de fornecedores | Alterar para `Total de clientes` |
-| Botão Adicionar | Apresenta sucesso mesmo se o INSERT falhar | Fazer o controller retornar um resultado da operação |
-| Botão Excluir | Converte o ID sem verificar se está preenchido | Verificar o ID antes de executar `parseInt()` |
-| Botão Limpar | Só habilita novamente Adicionar | Redefinir também os estados dos botões Editar e Excluir |
-| Busca | Retorna somente o primeiro cliente encontrado | Considerar uma lista quando houver nomes repetidos |
-| Edição | Exige e-mail e site preenchidos | Ajustar se esses campos forem opcionais também na interface |
-| Conexão | Não verifica se `conectar()` retornou uma conexão válida | Tratar a possibilidade de falha na conexão |
-
-**Padronização de nomes:** em Java, é uma boa prática iniciar nomes de métodos com letra minúscula. Assim, o método `Adicionar()` poderia ser renomeado para `adicionar()`. Se isso for feito, a chamada na `frmCliente` também deverá ser atualizada.
-
----
-
-## 22. Testes finais do cadastro de clientes
+## Testes finais do cadastro de clientes
 
 Depois de criar a tabela e finalizar as classes, é importante testar cada funcionalidade.
 
-### Teste 1 — Adicionar cliente
+**Adicionar cliente**
 
 1. Abra o BL-PDV.
 2. Clique em Clientes.
@@ -2010,14 +1990,14 @@ Consulta para verificar:
 SELECT * FROM clientes;
 ```
 
-### Teste 2 — Buscar cliente
+**Teste 2 — Buscar cliente**
 
 1. Informe um nome ou parte dele.
 2. Clique em Buscar.
 3. Confira se os dados aparecem nos campos.
 4. Verifique se o ID foi preenchido corretamente.
 
-### Teste 3 — Editar cliente
+**Teste 3 — Editar cliente**
 
 1. Busque um cliente cadastrado.
 2. Altere alguma informação.
@@ -2025,27 +2005,27 @@ SELECT * FROM clientes;
 4. Consulte novamente a tabela no Workbench.
 5. Verifique se os dados foram atualizados.
 
-### Teste 4 — Excluir cliente
+**Teste 4 — Excluir cliente**
 
 1. Busque o cliente que deseja excluir.
 2. Clique em Excluir.
 3. Confirme a operação.
 4. Consulte a tabela e verifique se o registro foi removido.
 
-### Teste 5 — Limpar campos
+**Teste 5 — Limpar campos**
 
 1. Preencha alguns campos.
 2. Clique em Limpar.
 3. Confira se as informações foram apagadas.
 4. Verifique se os botões retornaram ao estado inicial.
 
-### Teste 6 — Acessar site
+**Teste 6 — Acessar site**
 
 1. Informe um endereço válido no campo Site.
 2. Clique em Acessar.
 3. Confira se o navegador padrão foi aberto no endereço informado.
 
-### Teste 7 — Gerar relatório PDF
+**Teste 7 — Gerar relatório PDF**
 
 1. Cadastre alguns clientes.
 2. Clique no botão de relatório.
@@ -2054,7 +2034,7 @@ SELECT * FROM clientes;
 
 ---
 
-## 23. Conclusão — Finalização do projeto BL-PDV
+## Conclusão — Finalização do projeto BL-PDV
 
 A implementação da janela de clientes representa a última etapa de desenvolvimento do projeto BL-PDV apresentada nesta sequência de aulas.
 
@@ -2080,7 +2060,7 @@ Também foram trabalhados conceitos importantes:
 - Geração de relatórios em PDF com OpenPDF.
 - Manipulação de arquivos e abertura automática de documentos.
 
-### Guia rápido de memorização
+## Guia rápido de memorização
 
 | Operação | Comando SQL | Função |
 |---|---|---|
@@ -2092,7 +2072,7 @@ Também foram trabalhados conceitos importantes:
 
 **Próximo passo:** realizar os testes finais no Eclipse e no MySQL Workbench, corrigir os pontos identificados e confirmar o funcionamento completo da janela de clientes.
 
-## Resumo Relâmpago — 10 linhas
+**Resumo Relâmpago**
 
 1. A última etapa do BL-PDV consiste na criação da janela de cadastro de clientes.
 2. A tabela `clientes` foi criada no MySQL com ID, nome, telefone, e-mail e site.
