@@ -38,19 +38,17 @@ public class ClienteController {
         try {
 
             String sql = """
-                insert into clientes (nome, fone, email, site)
-                values (?,?,?,?)
+                insert into clientes (nome, fone, email)
+                values (?,?,?)
             """;
 
             Connection con = database.conectar();
 
             PreparedStatement stmt = con.prepareStatement(sql);
 
-            // 1, 2, 3, 4 = (?, ?, ?, ?)
             stmt.setString(1, cliente.getNome());
             stmt.setString(2, cliente.getFone());
             stmt.setString(3, cliente.getEmail());
-            stmt.setString(4, cliente.getSite());
 
             stmt.executeUpdate();
 
@@ -70,7 +68,7 @@ public class ClienteController {
     public Cliente buscar(String nome) {
         try {
             String sql = """
-                select idCliente, nome, fone, email, site
+                select idCliente, nome, fone, email
                 from clientes
                 where nome like ?
             """;
@@ -86,7 +84,6 @@ public class ClienteController {
                 cliente.setNome(rs.getString("Nome"));
                 cliente.setFone(rs.getString("Fone"));
                 cliente.setEmail(rs.getString("Email"));
-                cliente.setSite(rs.getString("Site"));
             }
             rs.close();
             stmt.close();
@@ -110,7 +107,7 @@ public class ClienteController {
 
             String sql = """
                 update clientes
-                set nome = ?, fone = ?, email = ?, site = ?
+                set nome = ?, fone = ?, email = ?
                 where idCliente = ?
             """;
 
@@ -120,8 +117,7 @@ public class ClienteController {
             stmt.setString(1, cliente.getNome());
             stmt.setString(2, cliente.getFone());
             stmt.setString(3, cliente.getEmail());
-            stmt.setString(4, cliente.getSite());
-            stmt.setInt(5, cliente.getIdCliente());
+            stmt.setInt(4, cliente.getIdCliente());
             stmt.executeUpdate();
             stmt.close();
             con.close();
@@ -137,7 +133,7 @@ public class ClienteController {
     public void gerarRelatorioFornecedores() {
         try {
             String sql = """
-                select idCliente, nome, fone, email, site
+                select idCliente, nome, fone, email
                 from clientes
                 order by nome
                 """;
@@ -173,16 +169,15 @@ public class ClienteController {
 
             documento.add(new Paragraph(" "));
             
-            PdfPTable tabela = new PdfPTable(5);
+            PdfPTable tabela = new PdfPTable(4);
 
-            tabela.setWidths(new float[] {2.0f, 3.0f, 2.0f, 3.0f, 4.0f});
+            tabela.setWidths(new float[] {2.0f, 3.0f, 2.0f, 3.0f});
             tabela.setWidthPercentage(100);
 
             tabela.addCell("idCliente");
             tabela.addCell("Nome");
             tabela.addCell("Fone");
             tabela.addCell("Email");
-            tabela.addCell("Site");
 
             int quantidade = 0;
 
@@ -191,7 +186,6 @@ public class ClienteController {
                 tabela.addCell(rs.getString("Nome"));
                 tabela.addCell(rs.getString("Fone"));
                 tabela.addCell(rs.getString("Email"));
-                tabela.addCell(rs.getString("Site"));
 
                 quantidade++;
             }

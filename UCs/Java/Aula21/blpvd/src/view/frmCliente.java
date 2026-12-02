@@ -1,12 +1,10 @@
 package view;
 
 import java.awt.Cursor;
-import java.awt.Desktop;
 import java.awt.Font;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.net.URI;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -27,18 +25,15 @@ public class frmCliente extends JDialog {
 	private JTextField textNomeCli;
 	private JTextField textFoneCli;
 	private JTextField textEmailCli;
-	private JTextField textSiteCli;
 	private JTextField textIDCli;
 	private JLabel lblIDCli;
 	private JLabel lblNomeCli;
 	private JLabel lblFoneCli;
 	private JLabel lblEmailCli;
-	private JLabel lblSiteCli;
 	private JButton btnAdicionarCli;
 	private JButton btnLimparCli;
 	private JButton btnBuscarCli;
 	private JButton btnEditarCli;
-	private JButton btnAcessar2;
 	private JButton btnRelatorioCli;
 	private JButton btnDeletarCli;
 	private JLabel lblNewLabel;
@@ -91,50 +86,39 @@ public class frmCliente extends JDialog {
 		lblNomeCli = new JLabel("Nome");
 		lblNomeCli.setFont(new Font("Arial", Font.BOLD, 14));
 		lblNomeCli.setEnabled(false);
-		lblNomeCli.setBounds(6, 113, 48, 26);
+		lblNomeCli.setBounds(11, 77, 48, 26);
 		getContentPane().add(lblNomeCli);
 		
 		textNomeCli = new JTextField();
 		textNomeCli.setColumns(10);
-		textNomeCli.setBounds(56, 110, 281, 33);
+		textNomeCli.setBounds(56, 75, 281, 33);
 		getContentPane().add(textNomeCli);
 		
 		textNomeCli.setDocument(new Validador(50, "texto"));
 
 		textFoneCli = new JTextField();
 		textFoneCli.setColumns(10);
-		textFoneCli.setBounds(57, 154, 148, 26);
+		textFoneCli.setBounds(56, 135, 148, 26);
 		getContentPane().add(textFoneCli);
 		textFoneCli.setDocument(new Validador(20));
 		
 		lblFoneCli = new JLabel("Fone");
 		lblFoneCli.setFont(new Font("Arial", Font.BOLD, 14));
 		lblFoneCli.setEnabled(false);
-		lblFoneCli.setBounds(10, 158, 48, 17);
+		lblFoneCli.setBounds(11, 139, 48, 17);
 		getContentPane().add(lblFoneCli);
 		
 		textEmailCli = new JTextField();
 		textEmailCli.setColumns(10);
-		textEmailCli.setBounds(57, 191, 281, 26);
+		textEmailCli.setBounds(56, 201, 281, 26);
 		getContentPane().add(textEmailCli);
 		textEmailCli.setDocument(new Validador(50));
 		
 		lblEmailCli = new JLabel("Email");
 		lblEmailCli.setFont(new Font("Arial", Font.BOLD, 14));
 		lblEmailCli.setEnabled(false);
-		lblEmailCli.setBounds(10, 195, 48, 17);
+		lblEmailCli.setBounds(11, 205, 48, 17);
 		getContentPane().add(lblEmailCli);
-		
-		textSiteCli = new JTextField();
-		textSiteCli.setColumns(10);
-		textSiteCli.setBounds(57, 236, 281, 27);
-		getContentPane().add(textSiteCli);
-		
-		lblSiteCli = new JLabel("Site");
-		lblSiteCli.setFont(new Font("Arial", Font.BOLD, 14));
-		lblSiteCli.setEnabled(false);
-		lblSiteCli.setBounds(10, 235, 32, 26);
-		getContentPane().add(lblSiteCli);
 		
 		btnAdicionarCli = new JButton("");
 		btnAdicionarCli.addActionListener(new ActionListener() {
@@ -149,7 +133,6 @@ public class frmCliente extends JDialog {
                     cliente.setNome(textNomeCli.getText());
                     cliente.setFone(textFoneCli.getText());
                     cliente.setEmail(textEmailCli.getText());
-                    cliente.setSite(textSiteCli.getText());
                     // ENVIAR O OBJETO PARA O CONTROLLER
                     controller.Adicionar(cliente);
                     // MENSAGEM DE CONFIRMAÇÃO
@@ -162,7 +145,7 @@ public class frmCliente extends JDialog {
 		btnAdicionarCli.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		btnAdicionarCli.setToolTipText("Adicionar");
 		btnAdicionarCli.setIcon(new ImageIcon(frmCliente.class.getResource("/img/addcliente.jpg")));
-		btnAdicionarCli.setBounds(17, 342, 89, 73);
+		btnAdicionarCli.setBounds(18, 293, 89, 73);
 		getContentPane().add(btnAdicionarCli);
 		
 		btnLimparCli = new JButton("");
@@ -174,7 +157,7 @@ public class frmCliente extends JDialog {
 		btnLimparCli.setToolTipText("Limpar campos");
 		btnLimparCli.setIcon(new ImageIcon(frmCliente.class.getResource("/img/limpar.jpg")));
 		btnLimparCli.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		btnLimparCli.setBounds(417, 346, 89, 73);
+		btnLimparCli.setBounds(415, 293, 89, 73);
 		getContentPane().add(btnLimparCli);
 		
 		btnBuscarCli = new JButton("Buscar");
@@ -191,7 +174,6 @@ public class frmCliente extends JDialog {
 				        textNomeCli.setText(cliente.getNome());
 				        textFoneCli.setText(cliente.getFone());
 				        textEmailCli.setText(cliente.getEmail());
-				        textSiteCli.setText(cliente.getSite());
 				        btnAdicionarCli.setEnabled(false);
 				    } else {
 				        JOptionPane.showMessageDialog(null, "Cliente não cadastrado");
@@ -202,7 +184,7 @@ public class frmCliente extends JDialog {
 		});
 		btnBuscarCli.setIcon(new ImageIcon(frmCliente.class.getResource("/img/buscar.jpg")));
 		btnBuscarCli.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		btnBuscarCli.setBounds(352, 111, 126, 33);
+		btnBuscarCli.setBounds(347, 75, 126, 33);
 		getContentPane().add(btnBuscarCli);
 		
 		btnEditarCli = new JButton("");
@@ -217,15 +199,11 @@ public class frmCliente extends JDialog {
 				} else if(textEmailCli.getText().isBlank()) {
 				    JOptionPane.showMessageDialog(null, "Preencha o email do cliente");
 				    textEmailCli.requestFocus();
-				} else if(textSiteCli.getText().isBlank()) {
-				    JOptionPane.showMessageDialog(null, "Preencha o site do cliente");
-				    textSiteCli.requestFocus();
-				} else {
+				}else {
 				    cliente.setIdCliente(Integer.parseInt(textIDCli.getText()));
 				    cliente.setNome(textNomeCli.getText());
 				    cliente.setFone(textFoneCli.getText());
 				    cliente.setEmail(textEmailCli.getText());
-				    cliente.setSite(textSiteCli.getText());
 
 				    controller.editarCliente(cliente);
 				    JOptionPane.showMessageDialog(null, "Dados do cliente alterado");
@@ -236,20 +214,8 @@ public class frmCliente extends JDialog {
 		btnEditarCli.setToolTipText("Editar");
 		btnEditarCli.setIcon(new ImageIcon(frmCliente.class.getResource("/img/update.jpg")));
 		btnEditarCli.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		btnEditarCli.setBounds(216, 343, 89, 73);
+		btnEditarCli.setBounds(217, 293, 89, 73);
 		getContentPane().add(btnEditarCli);
-		
-		btnAcessar2 = new JButton("Acessar");
-		btnAcessar2.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				String site = textSiteCli.getText();
-				link(site);
-			}
-		});
-		btnAcessar2.setToolTipText("Acessar");
-		btnAcessar2.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		btnAcessar2.setBounds(356, 235, 126, 28);
-		getContentPane().add(btnAcessar2);
 		
 		btnRelatorioCli = new JButton("");
 		btnRelatorioCli.addActionListener(new ActionListener() {
@@ -260,7 +226,7 @@ public class frmCliente extends JDialog {
 		btnRelatorioCli.setToolTipText("Gerar relatório");
 		btnRelatorioCli.setIcon(new ImageIcon(frmCliente.class.getResource("/img/pdf.jpg")));
 		btnRelatorioCli.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		btnRelatorioCli.setBounds(316, 343, 89, 73);
+		btnRelatorioCli.setBounds(316, 293, 89, 73);
 		getContentPane().add(btnRelatorioCli);
 		
 		btnDeletarCli = new JButton("");
@@ -283,7 +249,7 @@ public class frmCliente extends JDialog {
 		btnDeletarCli.setToolTipText("Excluir");
 		btnDeletarCli.setIcon(new ImageIcon(frmCliente.class.getResource("/img/excluir.jpg")));
 		btnDeletarCli.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		btnDeletarCli.setBounds(117, 343, 89, 73);
+		btnDeletarCli.setBounds(115, 293, 89, 73);
 		getContentPane().add(btnDeletarCli);
 		
 		lblNewLabel = new JLabel("");
@@ -297,26 +263,7 @@ public class frmCliente extends JDialog {
 	    textNomeCli.setText(null);
 	    textFoneCli.setText(null);
 	    textEmailCli.setText(null);
-	    textSiteCli.setText(null);
 
 	    btnAdicionarCli.setEnabled(true);
-	}
-	
-	private void link (String url) {
-	    Desktop desktop = Desktop.getDesktop();
-
-	    try {
-	        URI uri = new URI(url);
-
-	        desktop.browse(uri);
-
-	    } catch (Exception e) {
-	        JOptionPane.showMessageDialog(
-	            null,
-	            "Digite um formato válido de site\nExemplo: https://www.bruss.com.br"
-	        );
-
-	        textSiteCli.requestFocus();
-	    }
 	}
 }

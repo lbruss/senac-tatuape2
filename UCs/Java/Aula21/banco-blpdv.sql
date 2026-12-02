@@ -34,10 +34,9 @@ idCliente int auto_increment,
 nome varchar(50) not null,
 fone varchar(20) not null,
 email varchar(50),
-site varchar(100),
 primary key (idCliente)
 ) default charset = utf8;
 
 select * from fornecedores;
-select * from produtos;
+select * from produtos;	
 select * from clientes;

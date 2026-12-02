@@ -18,7 +18,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
-import com.formdev.flatlaf.FlatLightLaf;
+import com.formdev.flatlaf.FlatDarkLaf;
 
 import controller.ProdutoController;
 import database.Database;
@@ -45,7 +45,7 @@ public class Main extends JFrame {
 	 */
 	public static void main(String[] args) {
 		//USO DA BIBLIOTECA FALTLAF (SWING MODERNO)
-		FlatLightLaf.setup();
+		FlatDarkLaf.setup();
 		
 		
 		EventQueue.invokeLater(new Runnable() {
