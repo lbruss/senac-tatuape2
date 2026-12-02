@@ -69,35 +69,12 @@ public class frmCliente extends JDialog {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(frmCliente.class.getResource("/img/cliente.jpg")));
 		setBounds(100, 100, 680, 480);
 		getContentPane().setLayout(null);
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
+
 		setLocationRelativeTo(null);
 		
         ClienteController controller = new ClienteController();
         Cliente cliente = new Cliente();
-		
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+
 		lblIDCli = new JLabel("ID");
 		lblIDCli.setFont(new Font("Arial", Font.BOLD, 14));
 		lblIDCli.setEnabled(false);
@@ -122,23 +99,8 @@ public class frmCliente extends JDialog {
 		textNomeCli.setBounds(56, 110, 281, 33);
 		getContentPane().add(textNomeCli);
 		
-		
-		
-		
-		
-		
-		
-		
-		
 		textNomeCli.setDocument(new Validador(50, "texto"));
-		
-		
-		
-		
-		
-		
-		
-		
+
 		textFoneCli = new JTextField();
 		textFoneCli.setColumns(10);
 		textFoneCli.setBounds(57, 154, 148, 26);

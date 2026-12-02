@@ -137,7 +137,7 @@ public class ClienteController {
     public void gerarRelatorioFornecedores() {
         try {
             String sql = """
-                select nome, fone, email, site
+                select idCliente, nome, fone, email, site
                 from clientes
                 order by nome
                 """;
@@ -172,23 +172,22 @@ public class ClienteController {
             documento.add(data);
 
             documento.add(new Paragraph(" "));
+            
+            PdfPTable tabela = new PdfPTable(5);
 
-            // TABELA
-            PdfPTable tabela = new PdfPTable(4);
-
-            tabela.setWidths(new float[] {3.0f, 2.0f, 3.0f, 4.0f});
+            tabela.setWidths(new float[] {2.0f, 3.0f, 2.0f, 3.0f, 4.0f});
             tabela.setWidthPercentage(100);
 
-            // CABEÇALHO DA TABELA
+            tabela.addCell("idCliente");
             tabela.addCell("Nome");
             tabela.addCell("Fone");
             tabela.addCell("Email");
             tabela.addCell("Site");
 
-            // DADOS DOS FORNECEDORES
             int quantidade = 0;
 
             while (rs.next()) {
+            	tabela.addCell(rs.getString("idCliente"));
                 tabela.addCell(rs.getString("Nome"));
                 tabela.addCell(rs.getString("Fone"));
                 tabela.addCell(rs.getString("Email"));
